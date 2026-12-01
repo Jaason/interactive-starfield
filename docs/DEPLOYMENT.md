@@ -3,7 +3,7 @@
 The repository was made public and GitHub Pages deployed with explicit approval
 on 2026-11-27. The [playground](https://jaason.github.io/interactive-starfield/)
 and [benchmark](https://jaason.github.io/interactive-starfield/benchmark/) are live.
-CI and the deployment passed; remaining PR/failure-path checks mean Milestone 9
+CI and the deployment passed; remaining failure-path and repeated-deployment checks mean Milestone 9
 is not yet fully verified. npm publication remains separate.
 
 ## Continuous integration
@@ -89,6 +89,26 @@ follow the project's approval workflow:
 Do not infer a live URL from the repository name before deployment succeeds.
 The npm release and npm badge remain Milestone 10 work.
 
+## Pull-request CI verification procedure
+
+Use a documentation-only branch targeting `main` to verify the real PR event
+without changing library behavior or deployment configuration:
+
+1. Run `node scripts/verify-docs.mjs` and `git diff --check` locally.
+2. Push the branch and open a pull request targeting `main`.
+3. Confirm that GitHub starts the `CI` workflow with event `pull_request`, and
+   that its head revision matches the PR branch. A successful main-push run is
+   not evidence that the PR trigger works.
+4. Inspect the `Tests, types, builds and package` job. Installation, tests,
+   type checks, both builds, site checks, package checks, and documentation
+   verification must all pass.
+5. Record the PR URL, workflow run URL, tested revision, and actual conclusion.
+   Confirm that the manual-only Pages workflow did not run for the PR.
+
+A passing PR run verifies the positive path only. Deliberate test/build failure
+propagation, repeated deployment, and required-check merge protection are separate
+checks. Opening this verification PR does not authorize merging or deployment.
+
 ## Local verification record
 
 On 2026-11-27, both workflows passed actionlint 1.7.12. Its release binary was
@@ -113,9 +133,20 @@ both site builds, both path checks, package verification, and documentation.
 README now includes a branch-specific CI badge without any embedded token.
 The repository is now public, so the CI badge can be viewed without repository access.
 
-Real PR events, deliberate failure propagation on hosted runners, and repeated
-deployment reproducibility remain untested. The first successful Pages run below
+Deliberate failure propagation on hosted runners and repeated deployment
+reproducibility remain untested. The first successful Pages run below
 verified environment/OIDC authorization, artifact transfer, and public hosting.
+
+### Pull-request result — 2026-12-01
+
+[PR #1](https://github.com/Jaason/interactive-starfield/pull/1) triggered
+[CI run #4](https://github.com/Jaason/interactive-starfield/actions/runs/46634883231)
+with event `pull_request` for branch revision
+`94ef04e87c13316f782e5e482b850dbc1a466d82`, targeting `main` at `20ee190`.
+Every job step passed, including installation, tests, types, both builds, both
+site checks, package validation, and documentation. No Pages run was triggered.
+This verifies the positive PR path; it does not demonstrate failure handling or
+required-check merge protection. The PR was left open for review without merging.
 
 ## First public deployment — 2026-11-27
 

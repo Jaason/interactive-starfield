@@ -667,7 +667,7 @@ Publication, deployment, and Milestone 9 remain separate approval steps.
 The user approved public repository visibility and Pages deployment on 2026-11-27.
 The repository is public and the first Pages deployment passed for commit
 `da8e4ad` in run `45977542241`. Live Chrome checks passed for the playground
-and benchmark. Milestone 9 remains open for PR/failure-path and repeated
+and benchmark. Milestone 9 remains open for failure-path and repeated
 deployment verification. The user approved committing and pushing these records.
 
 - [x] Configure GitHub Actions
@@ -688,7 +688,7 @@ deployment verification. The user approved committing and pushing these records.
 
 ### Acceptance criteria
 
-- [ ] CI runs on pull requests and main branch updates (main push verified; PR pending)
+- [x] CI runs on pull requests and main branch updates (PR #1 verified on 2026-12-01)
 - [ ] Failed tests prevent successful CI validation
 - [ ] Failed builds prevent deployment
 - [ ] Demo deployment is reproducible
@@ -741,6 +741,17 @@ for private repositories.
   workflow change was needed; subsequent runs require their own review.
 
 ---
+
+## Pull-request CI verification — 2026-12-01
+
+- PR #1 targets `main` from `docs/verify-pull-request-ci` with documentation-only
+  changes. CI run `46634883231` used event `pull_request` and branch revision
+  `94ef04e87c13316f782e5e482b850dbc1a466d82`; every job step passed.
+- Hosted checks covered installation, tests, types, both builds, both site checks,
+  package validation, and documentation. No Pages workflow was triggered.
+- This verifies the positive PR path. Deliberate test/build failure propagation,
+  repeated deployment, and required-check merge protection remain separate checks.
+  The PR remains open; no merge or deployment was performed.
 
 ## Milestone 10 — First release
 
