@@ -89,6 +89,26 @@ follow the project's approval workflow:
 Do not infer a live URL from the repository name before deployment succeeds.
 The npm release and npm badge remain Milestone 10 work.
 
+## Pull-request CI verification procedure
+
+Use a documentation-only branch targeting `main` to verify the real PR event
+without changing library behavior or deployment configuration:
+
+1. Run `node scripts/verify-docs.mjs` and `git diff --check` locally.
+2. Push the branch and open a pull request targeting `main`.
+3. Confirm that GitHub starts the `CI` workflow with event `pull_request`, and
+   that its head revision matches the PR branch. A successful main-push run is
+   not evidence that the PR trigger works.
+4. Inspect the `Tests, types, builds and package` job. Installation, tests,
+   type checks, both builds, site checks, package checks, and documentation
+   verification must all pass.
+5. Record the PR URL, workflow run URL, tested revision, and actual conclusion.
+   Confirm that the manual-only Pages workflow did not run for the PR.
+
+A passing PR run verifies the positive path only. Deliberate test/build failure
+propagation, repeated deployment, and required-check merge protection are separate
+checks. Opening this verification PR does not authorize merging or deployment.
+
 ## Local verification record
 
 On 2026-11-27, both workflows passed actionlint 1.7.12. Its release binary was
